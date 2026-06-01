@@ -14,6 +14,9 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
 object KtorClient {
+  private const val API_KEY = "78d53b30-49f3-4883-9b1f-f5338a0f420e"
+  private const val BASE_URL = "https://qjcxdvfzyseuvezacxsd.supabase.co/functions/v1/rankeuca/"
+
   val client = HttpClient(OkHttp) {
     // Parseo automático de JSON
     install(ContentNegotiation) {
@@ -34,7 +37,9 @@ object KtorClient {
 
     // Configuración aplicada a todas las peticiones
     defaultRequest {
+      url(BASE_URL)
       header(HttpHeaders.Accept, "application/json")
+      header(HttpHeaders.Authorization, "Bearer $API_KEY")
     }
   }
 }
